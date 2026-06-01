@@ -19,7 +19,8 @@ $view_instance->startSection('content');
                     <a href="/programs" class="btn btn-primary" style="margin-top:12px">Browse Programs</a>
                 </div>
             <?php else: foreach ($applications as $app): ?>
-                <div class="application-head">
+                <div class="application-item">
+                    <div class="application-head">
                         <div>
                             <div class="application-title">
                                 <?php
@@ -37,7 +38,6 @@ $view_instance->startSection('content');
                                 } elseif ($app['type'] === 'scholarship') {
                                     echo htmlspecialchars($app['scholarship_name'] ?? 'Scholarship Application');
                                 } else {
-                                    // Lab inquiry — show lab/department + university
                                     $labInfo = trim(($app['professor_department'] ?? '') . ' · ' . ($app['professor_university'] ?? ''), ' ·');
                                     echo '📧 Lab Inquiry — ' . htmlspecialchars($labInfo ?: ($app['professor_research'] ?? 'Research Lab'));
                                 }
@@ -46,6 +46,7 @@ $view_instance->startSection('content');
                         </div>
                         <span class="status-badge status-<?= htmlspecialchars($app['status']) ?>"><?= htmlspecialchars($app['status']) ?></span>
                     </div>
+
                     <div class="progress-meta">
                         <span>Type: <?= htmlspecialchars(ucfirst($app['type'])) ?></span>
                         <strong><?= (int)$app['progress'] ?>%</strong>
@@ -53,6 +54,7 @@ $view_instance->startSection('content');
                     <div class="progress-bar">
                         <div class="progress-fill" data-progress="<?= (int)$app['progress'] ?>"></div>
                     </div>
+
                     <div class="app-foot">
                         <span>
                             <?php if ($app['submitted_at']): ?>
@@ -64,6 +66,31 @@ $view_instance->startSection('content');
                         <?php if ($app['deadline']): ?>
                             <span>Deadline: <?= htmlspecialchars(date('M d, Y', strtotime($app['deadline']))) ?></span>
                         <?php endif; ?>
+                    </div>
+
+                    <?php
+                    $stages = ['pending', 'reviewing', 'accepted'];
+                    $currentIndex = array_search($app['status'] === 'rejected' ? 'accepted' : $app['status'], $stages);
+                    if ($currentIndex === false) $currentIndex = 0;
+                    ?>
+                    <div class="app-timeline">
+                        <?php foreach ($stages as $i => $stage): ?>
+                            <div class="timeline-step <?= $i <= $currentIndex ? 'done' : '' ?> <?= $i === $currentIndex ? 'current' : '' ?>">
+                                <div class="timeline-dot">
+                                    <?php if ($i < $currentIndex): ?>✓<?php else: ?><?= $i + 1 ?><?php endif; ?>
+                                </div>
+                                <div class="timeline-label">
+                                    <?php
+                                    if ($stage === 'pending') echo 'Submitted';
+                                    elseif ($stage === 'reviewing') echo 'Under Review';
+                                    else echo $app['status'] === 'rejected' ? 'Rejected' : 'Decision';
+                                    ?>
+                                </div>
+                            </div>
+                            <?php if ($i < count($stages) - 1): ?>
+                                <div class="timeline-line <?= $i < $currentIndex ? 'done' : '' ?>"></div>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
                     </div>
                 </div>
             <?php endforeach; endif; ?>

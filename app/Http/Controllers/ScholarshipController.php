@@ -112,6 +112,18 @@ class ScholarshipController extends Controller
             'gpa' => 'required|max:10',
         ]);
 
+        // Handle file uploads
+        if (!empty($_FILES['documents']) && !empty($_FILES['documents']['name'][0])) {
+            try {
+                $fileService = new \App\Services\FileService();
+                $uploaded = $fileService->uploadMultiple($_FILES['documents'], $auth->id(), 'scholarship');
+                $data['documents'] = json_encode($uploaded);
+            } catch (\Exception $e) {
+                \App\Core\Response::flash('error', 'Upload failed: ' . $e->getMessage());
+                return $this->back();
+            }
+        }
+
         $scholarship = $this->repo->find((int)$id);
         $service = new ApplicationService();
 

@@ -149,4 +149,22 @@
             if (!confirm(form.dataset.confirm)) e.preventDefault();
         });
     });
+
+    // === File upload preview ===
+document.querySelectorAll('.upload-input').forEach(input => {
+    input.addEventListener('change', (e) => {
+        const list = input.closest('.upload-area').querySelector('.upload-list');
+        list.innerHTML = '';
+        Array.from(e.target.files).forEach((file, idx) => {
+            const sizeKB = (file.size / 1024).toFixed(1);
+            const item = document.createElement('div');
+            item.className = 'upload-item';
+            item.innerHTML = `
+                <span>📄 ${file.name}</span>
+                <span class="file-size">${sizeKB} KB</span>
+            `;
+            list.appendChild(item);
+        });
+    });
+});
 })();
