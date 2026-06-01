@@ -106,33 +106,44 @@ class ProgramController extends Controller
 }
 
     public function submitApplication(string $id): string
-    {
-        $this->validateCsrf();
-        $auth = AuthService::getInstance();
-        if (!$auth->check()) return $this->redirect('/login');
+{
+    $this->validateCsrf();
+    $auth = AuthService::getInstance();
+    if (!$auth->check()) return $this->redirect('/login');
 
-        $data = $this->validate([
-            'full_name' => 'required|min:2|max:100',
-            'email' => 'required|email',
-            'phone' => 'required|max:30',
-            'current_education' => 'required|max:255',
-            'gpa' => 'required|max:10',
-            'work_experience' => 'max:1000',
-            'statement_of_purpose' => 'required|min:20|max:5000',
-        ]);
-        $data['test_score'] = trim($_POST['test_score'] ?? '');
+    $data = $this->validate([
+        'full_name' => 'required|min:2|max:100',
+        'email' => 'required|email',
+        'phone' => 'required|max:30',
+        'current_education' => 'required|max:255',
+        'gpa' => 'required|max:10',
+        'work_experience' => 'max:1000',
+        'statement_of_purpose' => 'required|min:20|max:5000',
+    ]);
+    $data['test_score'] = trim($_POST['test_score'] ?? '');
 
-        $service = new ApplicationService();
+    // Handle file uploads
+    if (!empty($_FILES['documents']) && !empty($_FILES['documents']['name'][0])) {
         try {
-            $service->submitProgramApplication($auth->id(), (int)$id, $data);
-            Response::flash('success', 'Application submitted successfully!');
-            Response::flash('show_success_popup', true);
-            return $this->redirect('/applications?submitted=1');
+            $fileService = new \App\Services\FileService();
+            $uploaded = $fileService->uploadMultiple($_FILES['documents'], $auth->id(), 'application');
+            $data['documents'] = json_encode($uploaded);
         } catch (\Exception $e) {
-            Response::flash('error', $e->getMessage());
+            \App\Core\Response::flash('error', 'Upload failed: ' . $e->getMessage());
             return $this->back();
         }
     }
+
+    $service = new ApplicationService();
+    try {
+        $service->submitProgramApplication($auth->id(), (int)$id, $data);
+        \App\Core\Response::flash('show_success_popup', true);
+        return $this->redirect('/applications?submitted=1');
+    } catch (\Exception $e) {
+        \App\Core\Response::flash('error', $e->getMessage());
+        return $this->back();
+    }
+}
 
     public function toggleSave(string $id): string
     {

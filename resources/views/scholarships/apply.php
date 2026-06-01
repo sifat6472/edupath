@@ -13,7 +13,7 @@ $user = $auth->user();
             <h2 style="margin-bottom:4px"><?= htmlspecialchars($scholarship['name']) ?></h2>
             <p class="text-secondary" style="margin-bottom:24px"><?= htmlspecialchars($scholarship['provider']) ?></p>
 
-            <form method="POST" action="/scholarships/<?= $scholarship['id'] ?>/apply">
+            <form method="POST" action="/scholarships/<?= $scholarship['id'] ?>/apply" enctype="multipart/form-data">
                 <input type="hidden" name="_csrf_token" value="<?= htmlspecialchars($csrf_token) ?>">
 
                 <div class="form-group">
@@ -49,19 +49,21 @@ $user = $auth->user();
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Proof of Achievements</label>
-                    <input type="text" class="form-control" placeholder="Software Engineer at companyX 2 years" disabled>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label class="form-label">Recommendation Letters</label>
-                        <input type="text" class="form-control" placeholder="Attached" disabled>
+                    <label class="form-label">Supporting Documents</label>
+                    <div class="upload-area">
+                        <input type="file" name="documents[]" id="documents-scholarship" multiple
+                               accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                               class="upload-input">
+                        <label for="documents-scholarship" class="upload-label">
+                            <span class="upload-icon">📎</span>
+                            <span class="upload-text">Click to upload or drag files here</span>
+                            <span class="upload-hint">PDF, DOC, DOCX, JPG, PNG · Max 5MB each</span>
+                        </label>
+                        <div class="upload-list"></div>
                     </div>
-                    <div class="form-group">
-                        <label class="form-label">Language Test Score</label>
-                        <input type="text" class="form-control" placeholder="IELTS: 6.5" disabled>
-                    </div>
+                    <p style="font-size:0.8rem;color:var(--text-muted);margin-top:6px">
+                        Recommended: Recommendation letters, Proof of achievements, Language test score (IELTS/TOEFL)
+                    </p>
                 </div>
 
                 <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:8px">

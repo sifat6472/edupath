@@ -56,6 +56,8 @@ class ApplicationService
             'statement_of_purpose' => $data['statement_of_purpose'] ?? '',
             'submitted_at' => date('Y-m-d H:i:s'),
             'deadline' => $program['application_deadline'],
+            'documents' => $data['documents'] ?? null,
+            'submitted_at' => date('Y-m-d H:i:s'),
         ];
 
         $appId = $this->appRepo->create($appData);
@@ -102,6 +104,7 @@ class ApplicationService
             'test_score' => $data['test_score'] ?? '',
             'submitted_at' => date('Y-m-d H:i:s'),
             'deadline' => $scholarship['deadline'],
+            'documents' => $data['documents'] ?? null,
         ];
 
         $appId = $this->appRepo->create($appData);

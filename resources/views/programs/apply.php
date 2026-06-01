@@ -13,7 +13,7 @@ $user = $auth->user();
             <h2 style="margin-bottom:6px">Apply to <?= htmlspecialchars($program['title']) ?></h2>
             <p class="text-secondary" style="margin-bottom:24px"><?= htmlspecialchars($program['university_name']) ?> · Application Form</p>
 
-            <form method="POST" action="/programs/<?= $program['id'] ?>/apply">
+            <form method="POST" action="/programs/<?= $program['id'] ?>/apply" enctype="multipart/form-data">
                 <input type="hidden" name="_csrf_token" value="<?= htmlspecialchars($csrf_token) ?>">
 
                 <div class="form-group">
@@ -56,6 +56,24 @@ $user = $auth->user();
                 <div class="form-group">
                     <label class="form-label">Statement of Purpose <span class="required">*</span></label>
                     <textarea name="statement_of_purpose" class="form-control" required minlength="20" style="min-height:140px" placeholder="Explain your motivation for applying to this program..."><?= htmlspecialchars($old['statement_of_purpose'] ?? '') ?></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Supporting Documents</label>
+                    <div class="upload-area">
+                        <input type="file" name="documents[]" id="documents" multiple
+                               accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                               class="upload-input">
+                        <label for="documents" class="upload-label">
+                            <span class="upload-icon">📎</span>
+                            <span class="upload-text">Click to upload or drag files here</span>
+                            <span class="upload-hint">PDF, DOC, DOCX, JPG, PNG · Max 5MB each</span>
+                        </label>
+                        <div id="upload-list" class="upload-list"></div>
+                    </div>
+                    <p style="font-size:0.8rem;color:var(--text-muted);margin-top:6px">
+                        Recommended: Resume/CV, Recommendation letters, Academic transcripts
+                    </p>
                 </div>
 
                 <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:8px">
