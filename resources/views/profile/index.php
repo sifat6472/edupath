@@ -75,20 +75,28 @@ $view_instance->startSection('content');
                     <div class="empty-state" style="padding:24px 0">
                         <p style="font-size:0.9rem">No saved items yet.</p>
                     </div>
-                <?php else: foreach ($savedItems as $item): ?>
-                    <div class="application-item" style="margin-bottom:8px">
-                        <div class="application-head">
-                            <div>
-                                <div class="application-title">
-                                    <?= htmlspecialchars($item['title'] ?? $item['name']) ?>
+                <?php else: foreach ($savedItems as $item):
+                    // Build correct URL based on type
+                    $url = '#';
+                    if ($item['_type'] === 'program') $url = '/programs/' . $item['id'];
+                    elseif ($item['_type'] === 'scholarship') $url = '/scholarships/' . $item['id'];
+                    elseif ($item['_type'] === 'professor') $url = '/professors/' . $item['id'];
+                ?>
+                    <a href="<?= htmlspecialchars($url) ?>" class="saved-item-link">
+                        <div class="application-item" style="margin-bottom:8px">
+                            <div class="application-head">
+                                <div>
+                                    <div class="application-title">
+                                        <?= htmlspecialchars($item['title'] ?? $item['name']) ?>
+                                    </div>
+                                    <div class="application-program">
+                                        <?= htmlspecialchars($item['uni'] ?? $item['provider'] ?? $item['research_area'] ?? '') ?>
+                                    </div>
                                 </div>
-                                <div class="application-program">
-                                    <?= htmlspecialchars($item['uni'] ?? $item['provider'] ?? $item['research_area'] ?? '') ?>
-                                </div>
+                                <span class="status-badge status-pending"><?= htmlspecialchars($item['_type']) ?></span>
                             </div>
-                            <span class="status-badge status-pending"><?= htmlspecialchars($item['_type']) ?></span>
                         </div>
-                    </div>
+                    </a>
                 <?php endforeach; endif; ?>
             </div>
         </div>

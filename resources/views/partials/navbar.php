@@ -65,13 +65,27 @@ function isActive($path, $currentUri) {
                     </div>
                 </div>
 
-                <a href="/profile" class="user-avatar desktop-only" title="<?= htmlspecialchars($user['name']) ?>">
-                    <?= strtoupper(substr($user['name'], 0, 1)) ?>
-                </a>
-                <form method="POST" action="/logout" class="desktop-only" style="margin:0">
-                    <input type="hidden" name="_csrf_token" value="<?= htmlspecialchars($csrf_token) ?>">
-                    <button type="submit" class="btn btn-secondary btn-sm">Logout</button>
-                </form>
+                <div class="user-menu desktop-only">
+                    <button class="user-avatar user-menu-trigger" type="button" aria-label="User menu">
+                        <?= strtoupper(substr($user['name'], 0, 1)) ?>
+                    </button>
+                    <div class="user-dropdown">
+                        <div class="user-dropdown-header">
+                            <div class="user-dropdown-name"><?= htmlspecialchars($user['name']) ?></div>
+                            <div class="user-dropdown-email"><?= htmlspecialchars($user['email']) ?></div>
+                        </div>
+                        <a href="/profile" class="user-dropdown-item">👤 My Profile</a>
+                        <a href="/dashboard" class="user-dropdown-item">📊 Dashboard</a>
+                        <a href="/applications" class="user-dropdown-item">📋 Applications</a>
+                        <a href="/profile#saved" class="user-dropdown-item">⭐ Saved Opportunities</a>
+                        <a href="/settings" class="user-dropdown-item">⚙️ Settings</a>
+                        <div class="user-dropdown-divider"></div>
+                        <form method="POST" action="/logout" style="margin:0">
+                            <input type="hidden" name="_csrf_token" value="<?= htmlspecialchars($csrf_token) ?>">
+                            <button type="submit" class="user-dropdown-item user-dropdown-logout">🚪 Logout</button>
+                        </form>
+                    </div>
+                </div>
             <?php else: 
                 $onAuthPage = in_array($currentUri, ['/login', '/register']);
             ?>
