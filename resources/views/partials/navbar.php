@@ -71,6 +71,10 @@ function isActive($path, $currentUri) {
                     </button>
                     <div class="user-dropdown">
                         <div class="user-dropdown-header">
+                            <?php if ($auth->hasRole('admin')): ?>
+                            <a href="/admin" class="user-dropdown-item" style="color:var(--accent);font-weight:700">🛡️ Admin Dashboard</a>
+                            <div class="user-dropdown-divider"></div>
+                        <?php endif; ?>
                             <div class="user-dropdown-name"><?= htmlspecialchars($user['name']) ?></div>
                             <div class="user-dropdown-email"><?= htmlspecialchars($user['email']) ?></div>
                         </div>

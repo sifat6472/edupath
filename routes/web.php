@@ -65,3 +65,12 @@ $router->group(['middleware' => ['AuthMiddleware']], function ($router) {
     $router->post('/settings/profile', 'ProfileController@updateProfile');
     $router->post('/settings/password', 'ProfileController@changePassword');
 });
+// === Admin Routes (require admin role) ===
+$router->group(['middleware' => ['AuthMiddleware', 'AdminMiddleware'], 'prefix' => 'admin'], function ($router) {
+    $router->get('/', 'AdminController@dashboard');
+    $router->get('/students', 'AdminController@students');
+    $router->get('/students/{id}', 'AdminController@studentDetails');
+    $router->get('/applications', 'AdminController@applications');
+    $router->get('/universities', 'AdminController@universities');
+    $router->get('/professors', 'AdminController@professors');
+});
