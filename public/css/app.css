@@ -1430,3 +1430,66 @@ select.form-control {
 }
 .upload-item .file-size { color: var(--text-muted); font-size: 0.8rem; }
 .upload-item .remove { color: var(--danger); cursor: pointer; background: none; border: none; font-size: 1.2rem; }
+
+/* === Application timeline === */
+.app-timeline {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-top: 16px;
+    padding: 16px 4px 4px;
+    border-top: 1px solid var(--border);
+}
+.timeline-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+.timeline-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--bg-soft);
+    color: var(--text-muted);
+    display: grid;
+    place-items: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border: 2px solid var(--border-strong);
+    transition: all 0.3s;
+}
+.timeline-step.done .timeline-dot {
+    background: var(--success);
+    color: white;
+    border-color: var(--success);
+}
+.timeline-step.current .timeline-dot {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+    animation: timelinePulse 2s ease-in-out infinite;
+}
+.timeline-label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-align: center;
+}
+.timeline-step.done .timeline-label,
+.timeline-step.current .timeline-label { color: var(--text); }
+.timeline-line {
+    flex: 1;
+    height: 2px;
+    background: var(--border-strong);
+    margin: 0 4px;
+    margin-bottom: 22px;
+    transition: all 0.3s;
+}
+.timeline-line.done { background: var(--success); }
+@keyframes timelinePulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15); }
+    50% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.05); }
+}
