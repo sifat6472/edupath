@@ -15,6 +15,7 @@ $router->get('/programs/{id}', 'ProgramController@show');
 $router->get('/scholarships', 'ScholarshipController@index');
 $router->get('/scholarships/{id}', 'ScholarshipController@show');
 
+$router->get('/api/search', 'SearchController@suggest');
 // === Guest Routes (only for non-authenticated) ===
 $router->group(['middleware' => ['GuestMiddleware']], function ($router) {
     $router->get('/login', 'AuthController@showLogin');
@@ -58,4 +59,9 @@ $router->group(['middleware' => ['AuthMiddleware']], function ($router) {
 
     // Applications
     $router->get('/applications', 'ApplicationController@index');
+
+    // Settings & account management
+    $router->get('/settings', 'ProfileController@settings');
+    $router->post('/settings/profile', 'ProfileController@updateProfile');
+    $router->post('/settings/password', 'ProfileController@changePassword');
 });

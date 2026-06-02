@@ -13,13 +13,12 @@ $view_instance->startSection('content');
         </div>
 
         <form method="GET" action="/programs" class="search-bar">
-            <input type="text" name="q" class="search-input" placeholder="Search programs, universities or fields of study..." value="<?= htmlspecialchars($filters['q']) ?>">
-            <select name="country" class="filter-btn">
-                <option value="">All Countries</option>
-                <?php foreach (['USA', 'UK', 'Canada', 'Germany', 'Switzerland', 'Singapore'] as $c): ?>
-                    <option value="<?= $c ?>" <?= $filters['country'] === $c ? 'selected' : '' ?>><?= $c ?></option>
-                <?php endforeach; ?>
-            </select>
+            <div class="search-autocomplete-wrap" style="flex:1; min-width:240px; position:relative;">
+                <input type="text" name="q" class="search-input" placeholder="Search programs, universities or fields of study..."
+                       value="<?= htmlspecialchars($filters['q']) ?>"
+                       data-autocomplete="programs" autocomplete="off">
+                <div class="autocomplete-dropdown"></div>
+            </div>
             <select name="degree_level" class="filter-btn">
                 <option value="">All Levels</option>
                 <option value="Masters" <?= $filters['degree_level'] === 'Masters' ? 'selected' : '' ?>>Masters</option>

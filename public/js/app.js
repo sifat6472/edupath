@@ -167,4 +167,72 @@ document.querySelectorAll('.upload-input').forEach(input => {
         });
     });
 });
+// === User dropdown menu ===
+    const userMenu = document.querySelector('.user-menu');
+    if (userMenu) {
+        const trigger = userMenu.querySelector('.user-menu-trigger');
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            userMenu.classList.toggle('open');
+        });
+        document.addEventListener('click', (e) => {
+            if (!userMenu.contains(e.target)) {
+                userMenu.classList.remove('open');
+            }
+        });
+        // Close on Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') userMenu.classList.remove('open');
+        });
+    }
+    // === Search autocomplete ===
+    document.querySelectorAll('[data-autocomplete]').forEach(input => {
+        const type = input.dataset.autocomplete;
+        const dropdown = input.parentElement.querySelector('.autocomplete-dropdown');
+        let debounceTimer = null;
+
+        input.addEventListener('input', () => {
+            clearTimeout(debounceTimer);
+            const q = input.value.trim();
+            if (q.length < 2) {
+                dropdown.classList.remove('show');
+                return;
+            }
+            debounceTimer = setTimeout(async () => {
+                try {
+                    const res = await fetch(`/api/search?q=${encodeURIComponent(q)}&type=${type}`);
+                    const data = await res.json();
+                    if (data.results.length === 0) {
+                        dropdown.innerHTML = '<div class="autocomplete-empty">No matches found</div>';
+                    } else {
+                        dropdown.innerHTML = data.results.map(r => `
+                            <a class="autocomplete-item" href="${r.url}">
+                                <div class="autocomplete-item-title">${escapeHtml(r.title)}</div>
+                                <div class="autocomplete-item-sub">${escapeHtml(r.subtitle)}</div>
+                            </a>
+                        `).join('');
+                    }
+                    dropdown.classList.add('show');
+                } catch (err) {
+                    console.error('Autocomplete error:', err);
+                }
+            }, 200);
+        });
+
+        input.addEventListener('blur', () => {
+            setTimeout(() => dropdown.classList.remove('show'), 200);
+        });
+
+        input.addEventListener('focus', () => {
+            if (input.value.trim().length >= 2 && dropdown.children.length) {
+                dropdown.classList.add('show');
+            }
+        });
+    });
+
+    function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, m => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+    }
 })();

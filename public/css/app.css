@@ -483,11 +483,13 @@ h4 { font-size: 1.25rem; }
 
 /* === Auth / Forms === */
 .auth-page {
-    min-height: calc(100vh - 70px);
+    min-height: 100vh;
     display: grid;
     place-items: center;
     padding: 40px 20px;
     background: var(--bg-blue-gradient);
+    margin-top: -70px;       /* extend up under the navbar */
+    padding-top: 110px;      /* push content back down to compensate */
 }
 .auth-card {
     background: white;
@@ -505,6 +507,11 @@ h4 { font-size: 1.25rem; }
 .auth-card .auth-sub {
     color: var(--text-secondary);
     margin-bottom: 28px;
+}
+/* Hide footer on auth pages */
+.auth-page ~ footer,
+body:has(.auth-page) footer {
+    display: none;
 }
 .form-group { margin-bottom: 18px; }
 .form-label {
@@ -1492,4 +1499,122 @@ select.form-control {
 @keyframes timelinePulse {
     0%, 100% { box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15); }
     50% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.05); }
+}
+
+/* === User dropdown menu === */
+.user-menu { position: relative; }
+.user-menu-trigger {
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+}
+.user-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 240px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-xl);
+    padding: 8px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: all 0.2s ease;
+    z-index: 200;
+}
+.user-menu.open .user-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+.user-dropdown-header {
+    padding: 10px 16px 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 6px;
+}
+.user-dropdown-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text);
+}
+.user-dropdown-email {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+.user-dropdown-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 9px 16px;
+    font-size: 0.9rem;
+    color: var(--text);
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-family: inherit;
+}
+.user-dropdown-item:hover {
+    background: var(--bg-blue-soft);
+    color: var(--accent);
+}
+.user-dropdown-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 6px 0;
+}
+.user-dropdown-logout { color: var(--danger); }
+.user-dropdown-logout:hover { background: #fef2f2; color: var(--danger); }
+
+/* === Search autocomplete === */
+.search-autocomplete-wrap { position: relative; }
+.search-autocomplete-wrap .search-input { width: 100%; }
+.autocomplete-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    max-height: 360px;
+    overflow-y: auto;
+    z-index: 50;
+    display: none;
+}
+.autocomplete-dropdown.show { display: block; }
+.autocomplete-item {
+    display: block;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--text);
+    transition: background 0.15s;
+}
+.autocomplete-item:last-child { border-bottom: none; }
+.autocomplete-item:hover, .autocomplete-item.active { background: var(--bg-blue-soft); }
+.autocomplete-item-title { font-weight: 600; font-size: 0.92rem; }
+.autocomplete-item-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+.autocomplete-empty { padding: 14px; text-align: center; color: var(--text-muted); font-size: 0.85rem; }
+/* === Saved opportunity links === */
+.saved-item-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s;
+}
+.saved-item-link:hover {
+    transform: translateX(2px);
+}
+.saved-item-link:hover .application-item {
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+    background: var(--bg-blue-soft);
 }
