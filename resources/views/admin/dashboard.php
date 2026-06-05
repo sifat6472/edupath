@@ -52,7 +52,7 @@ $view_instance->startSection('content');
                     <div class="application-item" style="margin-bottom:8px">
                         <div class="application-head">
                             <div class="application-title"><?= htmlspecialchars($row['university']) ?></div>
-                            <span class="status-badge status-submitted"><?= $row['count'] ?> apps</span>
+                            <span class="status-badge status-submitted"><?= $row['count'] ?> application<?= $row['count'] == 1 ? '' : 's' ?></span>
                         </div>
                     </div>
                 <?php endforeach; endif; ?>
@@ -70,7 +70,7 @@ $view_instance->startSection('content');
                             <div class="application-title"><?= htmlspecialchars($row['name']) ?></div>
                             <div class="application-program"><?= htmlspecialchars($row['provider']) ?></div>
                         </div>
-                        <span class="status-badge status-submitted"><?= $row['apps'] ?> apps</span>
+                        <span class="status-badge status-submitted"><?= $row['apps'] ?> application<?= $row['apps'] == 1 ? '' : 's' ?></span>
                     </div>
                 </div>
             <?php endforeach; endif; ?>
