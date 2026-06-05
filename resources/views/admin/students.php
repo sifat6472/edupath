@@ -28,7 +28,7 @@ $view_instance->startSection('content');
                                 <div class="application-program"><?= htmlspecialchars($s['email']) ?> · <?= htmlspecialchars($s['phone'] ?? 'No phone') ?></div>
                             </div>
                             <div style="display:flex;gap:8px;align-items:center">
-                                <span class="status-badge status-submitted"><?= $s['app_count'] ?> apps</span>
+                                <span class="status-badge status-submitted"><?= $s['app_count'] ?> application<?= $s['app_count'] == 1 ? '' : 's' ?></span>
                                 <?php if ($s['accepted_count'] > 0): ?>
                                     <span class="status-badge status-accepted"><?= $s['accepted_count'] ?> accepted</span>
                                 <?php endif; ?>
