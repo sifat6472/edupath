@@ -79,6 +79,16 @@ $view_instance->startSection('content');
                 <h3>Progress Tracking</h3>
                 <p>Visualize your application progress in real-time with intuitive dashboards.</p>
             </div>
+            <div class="feature-card">
+                <div class="feature-icon">📑</div>
+                <h3>Document Manager</h3>
+                <p>Upload and manage transcripts, recommendation letters, and certificates in one secure place.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔔</div>
+                <h3>Smart Notifications</h3>
+                <p>Get instant alerts for deadlines, application updates, and new scholarship matches.</p>
+            </div>
         </div>
     </div>
 </section>
